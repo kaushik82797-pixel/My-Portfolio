@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Kaushik | AIML Developer Portfolio</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==================== GLOBAL STYLES & VARIABLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-color: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --badge-mongo: #10aa50;
+            --badge-google: #ea4335;
+            --badge-ms: #0089d6;
+            --badge-deloitte: #86bc25;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Interactive Particle Background Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Glowing Ambient Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.25;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: #38bdf8;
+            top: 10%;
+            left: -100px;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #818cf8;
+            bottom: 10%;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(40px) scale(1.1); }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), #818cf8);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .sub-title {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        /* ==================== SCROLL REVEAL ANIMATIONS ==================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== NAVBAR ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            font-size: 1.2rem;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-color);
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .typing-container {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            height: 30px;
+        }
+
+        .typed-text {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--accent-color);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--accent-color), #0284c7);
+            color: #0f172a;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--accent-glow);
+            overflow: hidden;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px var(--accent-glow);
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: border-color 0.3s;
+        }
+
+        .about-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* ==================== SKILLS SECTION ==================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px var(--accent-glow);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* ==================== PROJECTS SECTION ==================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), #818cf8);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        /* ==================== CERTIFICATIONS SECTION ==================== */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .cert-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cert-header i {
+            font-size: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .cert-card:hover .cert-header i {
+            transform: scale(1.15);
+        }
+
+        .cert-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .cert-issuer {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .badge-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 8px 14px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .badge-btn:hover {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            font-weight: bold;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        /* Custom Badge Brand Colors */
+        .icon-ms { color: var(--badge-ms); }
+        .icon-google { color: var(--badge-google); }
+        .icon-mongo { color: var(--badge-mongo); }
+        .icon-ibm { color: #054ada; }
+        .icon-deloitte { color: var(--badge-deloitte); }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #070a12;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.7rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Glowing Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Yash Kaushik</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                </ul>
+                <div class="social-icons">
+                    <a href="https://github.com/kaushik82797-pixel" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/yash-kaushik-623b50380" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:kaushik82797@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Yash Kaushik</span></h1>
+            <div class="typing-container">
+                I am a <span class="typed-text"></span><span class="cursor"></span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn"><i class="fas fa-project-diagram"></i> View Projects</a>
+                <a href="mailto:kaushik82797@gmail.com" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="reveal">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-card">
+                <p>
+                    I am a passionate <strong>B.Tech (AI & ML)</strong> student at <strong>GLA University</strong>. 
+                    I specialize in web development, database architectures, and cloud systems, backed by certified credentials from leading tech pioneers including <strong>Microsoft, IBM, Google Cloud, Deloitte, and MongoDB</strong>. 
+                    I thrive on engineering interactive web solutions and diving deep into modern Generative AI models.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="reveal">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-code"></i>
+                    <h3>C Language</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>SQL & Databases</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Gen AI & LLMs</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="reveal">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                
+                <!-- CLICKABLE PROJECT CARD LINKING TO dashboard.html -->
+                <a href="C:\Users\ril\OneDrive\Documents\dashboard 2\index.html" target="_blank" class="project-card">
+                    <h3>Travel SIMs Dashboard <i class="fas fa-external-link-alt"></i></h3>
+                    <p>Designed and built during GLA's Bootcamp. An intuitive, responsive web dashboard built to monitor, manage, and visualize Travel SIM card metrics and usage analytics.</p>
+                    <div>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">GLA Bootcamp</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="reveal">
+        <div class="container">
+            <h2 class="section-title">Certifications & Badges</h2>
+
+            <!-- Category 1: Microsoft, IBM & Data Certifications -->
+            <h3 class="sub-title"><i class="fas fa-certificate"></i> Core Industry Certifications</h3>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fab fa-microsoft icon-ms"></i>
+                        <div>
+                            <div class="cert-title">Microsoft Azure Fundamentals (AZ-900)</div>
+                            <div class="cert-issuer">Microsoft</div>
+                        </div>
+                    </div>
+                    <a href="https://www.credly.com/badges/249e1919-655a-4970-9346-2bbef6eb4435/public_url" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Credly Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-database icon-ibm"></i>
+                        <div>
+                            <div class="cert-title">SQL & Relational DB 101 (DB0101EN)</div>
+                            <div class="cert-issuer">IBM Skills Network / Cognitive Class</div>
+                        </div>
+                    </div>
+                    <a href="https://cognitiveclass.ai/" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-certificate"></i> View Certificate</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-chart-line icon-deloitte"></i>
+                        <div>
+                            <div class="cert-title">Deloitte Data Analytics Job Simulation</div>
+                            <div class="cert-issuer">Deloitte / Forage</div>
+                        </div>
+                    </div>
+                    <a href="https://www.theforage.com/simulations/deloitte-au/data-analytics-s5zy/completed" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-certificate"></i> View Certificate</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-file-excel icon-ms"></i>
+                        <div>
+                            <div class="cert-title">Microsoft Excel (Beginner to Advance)</div>
+                            <div class="cert-issuer">Skill Course</div>
+                        </div>
+                    </div>
+                    <a href="https://edu.skillcourse.in/view-certificate/SC-WWPY6XOE4C" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-certificate"></i> View Certificate</a>
+                </div>
+            </div>
+
+            <!-- Category 2: Google Cloud Badges -->
+            <h3 class="sub-title"><i class="fab fa-google"></i> Google Cloud Badges</h3>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fab fa-google icon-google"></i>
+                        <div>
+                            <div class="cert-title">Introduction to Generative AI</div>
+                            <div class="cert-issuer">Google Cloud</div>
+                        </div>
+                    </div>
+                    <a href="https://www.skills.google/public_profiles/ce3373f5-b341-4516-bbd0-361b88c35062/badges/24996818" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Google Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fab fa-google icon-google"></i>
+                        <div>
+                            <div class="cert-title">Large Language Models (LLMs)</div>
+                            <div class="cert-issuer">Google Cloud</div>
+                        </div>
+                    </div>
+                    <a href="https://www.skills.google/public_profiles/ce3373f5-b341-4516-bbd0-361b88c35062/badges/25007269" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Google Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fab fa-google icon-google"></i>
+                        <div>
+                            <div class="cert-title">Responsible AI</div>
+                            <div class="cert-issuer">Google Cloud</div>
+                        </div>
+                    </div>
+                    <a href="https://www.skills.google/public_profiles/ce3373f5-b341-4516-bbd0-361b88c35062/badges/24973758" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Google Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fab fa-google icon-google"></i>
+                        <div>
+                            <div class="cert-title">Applying AI Principles with Cloud</div>
+                            <div class="cert-issuer">Google Cloud</div>
+                        </div>
+                    </div>
+                    <a href="https://www.skills.google/public_profiles/ce3373f5-b341-4516-bbd0-361b88c35062/badges/25008609" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Google Badge</a>
+                </div>
+            </div>
+
+            <!-- Category 3: MongoDB University Badges -->
+            <h3 class="sub-title"><i class="fas fa-leaf"></i> MongoDB University Badges</h3>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-database icon-mongo"></i>
+                        <div>
+                            <div class="cert-title">MongoDB Basics for Students</div>
+                            <div class="cert-issuer">MongoDB University</div>
+                        </div>
+                    </div>
+                    <a href="https://www.credly.com/badges/85e69554-6a90-4516-80a4-07c1c12cff16/public_url" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Credly Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-database icon-mongo"></i>
+                        <div>
+                            <div class="cert-title">AI Data Strategy for MongoDB</div>
+                            <div class="cert-issuer">MongoDB University</div>
+                        </div>
+                    </div>
+                    <a href="https://www.credly.com/badges/19428440-c1fb-4217-9f92-fc49be70d71b/public_url" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Credly Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-robot icon-mongo"></i>
+                        <div>
+                            <div class="cert-title">AI Agents with MongoDB</div>
+                            <div class="cert-issuer">MongoDB University</div>
+                        </div>
+                    </div>
+                    <a href="https://www.credly.com/badges/a2d66214-81fe-4011-9a21-3bb61262beb9/public_url" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Credly Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-search icon-mongo"></i>
+                        <div>
+                            <div class="cert-title">Vector Search Fundamentals</div>
+                            <div class="cert-issuer">MongoDB University</div>
+                        </div>
+                    </div>
+                    <a href="https://www.credly.com/badges/e33d4d87-b79d-4157-b0c1-0416f3c4bbc4/public_url" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Credly Badge</a>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <i class="fas fa-brain icon-mongo"></i>
+                        <div>
+                            <div class="cert-title">RAG with MongoDB</div>
+                            <div class="cert-issuer">MongoDB University</div>
+                        </div>
+                    </div>
+                    <a href="https://www.credly.com/badges/6d0d7a27-613a-40d5-91be-1597ee38264e/public_url" target="_blank" rel="noopener noreferrer" class="badge-btn"><i class="fas fa-award"></i> View Credly Badge</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>Designed & Developed with ❤️ by <strong>Yash Kaushik</strong></p>
+            <div class="footer-links">
+                <a href="https://github.com/kaushik82797-pixel" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/yash-kaushik-623b50380" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="mailto:kaushik82797@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+            </div>
+            <p style="font-size: 0.85rem;">GLA University | B.Tech AIML</p>
+        </div>
+    </footer>
+
+    <!-- INNER JAVASCRIPT FOR ANIMATIONS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. TYPING EFFECT
+            const words = ["B.Tech AIML Student @ GLA", "GenAI Enthusiast", "Web Developer", "Data & Cloud Explorer"];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typedTextSpan = document.querySelector('.typed-text');
+
+            function type() {
+                const currentWord = words[wordIndex];
+                
+                if (isDeleting) {
+                    typedTextSpan.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typedTextSpan.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 50 : 100;
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    typeSpeed = 2000; // Pause at end of word
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    typeSpeed = 500; // Pause before typing next word
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+            type();
+
+
+            // 2. SCROLL REVEAL ANIMATION (INTERSECTION OBSERVER)
+            const reveals = document.querySelectorAll('.reveal');
+            const observerOptions = {
+                threshold: 0.15
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            reveals.forEach(reveal => revealObserver.observe(reveal));
+
+
+            // 3. INTERACTIVE PARTICLE CANVAS BACKGROUND
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const particles = [];
+            const particleCount = 60;
+            let mouse = { x: null, y: null, radius: 120 };
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.x;
+                mouse.y = e.y;
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 1;
+                    this.speedX = (Math.random() - 0.5) * 0.8;
+                    this.speedY = (Math.random() - 0.5) * 0.8;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    for (let j = i; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 100) {
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${1 - distance / 100})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
